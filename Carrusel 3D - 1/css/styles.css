@@ -1,0 +1,96 @@
+@font-face{font-family:"Manrope";src:url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+
+/* ▶ PALETA Y TIPOGRAFÍA de ejemplo: sustituir por las de la marca */
+:root{
+  --bg:#0c1214;
+  --ink:#f4f1ea;
+  --muted:rgba(244,241,234,.72);
+  --accent:#f28a3b;
+  --sans:"Manrope",system-ui,sans-serif;
+  --r:14px;                       /* radio de las tarjetas */
+  --m:clamp(16px,5vw,64px);       /* margen lateral */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:clip}
+img{display:block}
+h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ── Sección ── */
+/* ▶ Altura de la sección: pantalla completa por defecto (la barra de tiempo queda en el borde inferior). Cambiar si se integra en una web con otro layout. */
+.cov{--cov-h:100svh;min-height:var(--cov-h);display:flex;flex-direction:column;justify-content:center;position:relative;container-type:inline-size;overflow:hidden;isolation:isolate;
+  padding:clamp(20px,5svh,56px) var(--m) clamp(24px,5svh,48px)}
+.cov__head{width:100%;max-width:1280px;margin:0 auto clamp(14px,4svh,40px);text-align:center}
+.cov__eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:8px}
+.cov__head{text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 18px rgba(0,0,0,.45)}
+.cov__head h2{font-size:clamp(1.5rem,5cqw,2.6rem);font-weight:700;letter-spacing:-.01em;line-height:1.1}
+
+/* ── Fondo opcional (cambia con la tarjeta central) ── */
+.cov__bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.cov__bg[hidden]{display:none}
+.cov__bg-img{position:absolute;top:0;left:-3%;width:106%;height:100%;object-fit:cover;visibility:hidden;opacity:0;will-change:transform}  /* 106% de ancho: margen para el pequeño desplazamiento sin dejar bordes */
+
+/* ── Escenario 3D ──
+   --pw = ancho de la tarjeta central. Se limita por la altura de pantalla (svh) para que
+   el carrusel y sus controles se vean completos sin scroll en pantallas bajas. */
+.cov__stage{
+  width:100%;
+  --pw:clamp(130px,min(56cqw,(100cqw - 90px) / 1.14,(var(--cov-h) - 300px) * .55),380px);
+  position:relative;max-width:1280px;margin:0 auto;
+  height:calc(var(--pw) * 1.5556 * 1.16 + 28px)  /* 1.16 = hueco para la escala de la tarjeta central */;
+  border-radius:var(--r)}
+.cov__stage:focus-visible{outline-offset:6px}
+/* Tarjetas por tamaño (mantener igual que los cortes de js/main.js): <700 = 1 · 700-1099 = 3 · 1100-1920 = 5 · >=1921 = 7 */
+@media (min-width:700px){
+  .cov__stage{--pw:clamp(150px,min(32cqw,(100cqw - 110px) / 2.75,(var(--cov-h) - 300px) * .55),380px)}
+}
+@media (min-width:1100px){
+  .cov__stage{--pw:clamp(150px,min(20cqw,(var(--cov-h) - 300px) * .55),380px)}
+}
+@media (min-width:1921px){
+  .cov__stage{--pw:clamp(150px,min(14.5cqw,(var(--cov-h) - 300px) * .55),380px)}
+}
+.cov__track{position:absolute;inset:0;margin:0;padding:0;list-style:none;perspective:1400px;touch-action:pan-y;user-select:none}
+.cov__panel{position:absolute;left:50%;top:50%;width:var(--pw);aspect-ratio:9/14;will-change:transform;cursor:pointer}
+/* Contenedor que se inclina con el ratón (tarjeta activa): foto (.cov__face) + texto */
+.cov__tilt{position:absolute;inset:0}
+.cov__face{position:absolute;inset:0;border-radius:var(--r);overflow:hidden;background:#1a2326;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.cov__panel.is-active{cursor:default}
+html.js .cov__panel{visibility:hidden}  /* GSAP lo muestra al colocar cada tarjeta */
+.cov__face img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cov__veil{position:absolute;inset:0;background:#05090a;opacity:0;pointer-events:none}
+/* Texto de la tarjeta activa, centrado en la tarjeta: más ancho que la tarjeta (se superpone a las vecinas, como en el diseño de referencia) */
+.cov__txt{position:absolute;left:-32%;right:-32%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:0 4%;text-align:center;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 22px rgba(0,0,0,.6)}
+.cov__txt h3{font-size:clamp(1rem,calc(var(--pw) * .15),2.5rem);font-weight:800;text-transform:uppercase;letter-spacing:.06em;line-height:1.08;text-wrap:balance}
+.cov__txt p{margin-top:8px;font-size:clamp(.75rem,calc(var(--pw) * .05),1rem);color:var(--ink);opacity:.85;text-wrap:balance}
+
+@media (max-width:699px){.cov__txt{left:0;right:0;padding:0 6%}}  /* móvil: el texto no sale de la tarjeta (las flechas están al lado) */
+
+/* ── Flechas laterales (a la altura del centro de las tarjetas) ── */
+.cov__arrow{appearance:none;position:absolute;top:calc(50% - 22px);z-index:20;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(244,241,234,.28);background:rgba(12,18,20,.55);color:var(--ink);cursor:pointer;transition:background .25s,transform .25s}
+.cov__arrow--prev{left:0}
+.cov__arrow--next{right:0}
+.cov__arrow:hover{background:rgba(244,241,234,.2)}
+.cov__arrow:active{transform:scale(.95)}
+@media (max-width:699px){.cov__arrow{width:40px;height:40px;top:calc(50% - 20px)}}
+
+/* Pausa: oculta a la vista, aparece solo con el foco de teclado */
+.cov__pause{position:absolute;left:50%;bottom:18px;z-index:30;transform:translateX(-50%);padding:10px 18px;border-radius:999px;border:1px solid var(--ink);
+  background:var(--bg);color:var(--ink);font:600 .85rem var(--sans);white-space:nowrap;cursor:pointer;
+  clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;border:0}
+.cov__pause:focus-visible{clip-path:none;width:auto;height:auto;overflow:visible;padding:10px 18px;border:1px solid var(--ink)}
+
+/* Barra de tiempo: ancho completo, borde inferior */
+.cov__bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(244,241,234,.12);overflow:hidden}
+.cov__bar span{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.cov__live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Sin JS: lista con scroll horizontal */
+html:not(.js) .cov__stage{height:auto;overflow-x:auto;padding:8px 0}
+html:not(.js) .cov__track{position:static;display:flex;gap:16px;perspective:none}
+html:not(.js) .cov__panel{position:relative;left:auto;top:auto;flex:none}
+html:not(.js) .cov__arrow,html:not(.js) .cov__bar,html:not(.js) .cov__pause{display:none}
+
+@media (prefers-reduced-motion:reduce){.cov__arrow{transition:none}}
