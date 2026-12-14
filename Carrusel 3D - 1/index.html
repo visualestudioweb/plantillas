@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantilla · Carrusel 3D</title>
+<meta name="claude:search" content="Plantilla de carrusel 3D tipo coverflow con siete tarjetas verticales de paisajes de ejemplo. La tarjeta central se inclina con el ratón, las laterales giran en perspectiva. Tiene flechas, puntos, pausa y autoplay. Fondo oscuro con acento naranja.">
+<meta name="description" content="Plantilla de carrusel 3D tipo coverflow con GSAP.">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js')</script>
+<!-- ▶ FUENTE de ejemplo: cambiar por la tipografía de la marca (woff2 local) y actualizar @font-face en css/styles.css -->
+<link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main id="contenido">
+
+<!--
+  ═══════════════════════════════════════════════════════════════
+  CARRUSEL 3D (coverflow). Lee LEEME.md antes de editar.
+  Marcas en este archivo:
+    ▶            = comentario con instrucciones para Claude de Visual Studio
+    data-slot    = hueco de contenido real (foto, titulo, texto, ...)
+    data-placeholder = contenido de ejemplo que DEBE sustituirse
+  El JS (js/main.js) NO necesita cambios para cambiar contenido.
+  ═══════════════════════════════════════════════════════════════
+-->
+<section class="cov" data-carrusel-3d data-autoplay="4500" data-fondo="on" aria-labelledby="cov-titulo">
+
+  <!-- ▶ FONDO opcional que cambia con la tarjeta central. Interruptor: data-fondo="on" | "off" en esta <section>.
+       "off" = el carrusel no pone ningún fondo (queda transparente) y funciona con el fondo que tenga la web; no se descarga ningún fondo
+       (se pueden dejar o borrar los data-bg de las tarjetas).
+       Cada tarjeta lleva su fondo en data-bg del <li> (imagen ancha 16:9, .webp o .avif de 1920x1080).
+       PESO MÁXIMO de cualquier imagen (fondos y fotos de tarjeta): 80 KB. -->
+  <div class="cov__bg" data-cov-bg aria-hidden="true">
+    <img class="cov__bg-img" alt="" width="1920" height="1080" decoding="async" data-cov-bgimg>
+    <img class="cov__bg-img" alt="" width="1920" height="1080" decoding="async" data-cov-bgimg>
+  </div>
+
+  <header class="cov__head">
+    <!-- ▶ Encabezado opcional de la sección: reemplazar o eliminar -->
+    <p class="cov__eyebrow" data-slot="eyebrow" data-placeholder>Etiqueta de ejemplo</p>
+    <h2 id="cov-titulo" data-slot="titulo-seccion" data-placeholder>Título de la sección</h2>
+  </header>
+
+  <!-- ▶ Región accesible: no quitar role, aria-label ni tabindex (teclado: flechas izquierda/derecha) -->
+  <div class="cov__stage" data-cov-stage role="region" aria-roledescription="carrusel" aria-label="Galería de tarjetas" tabindex="0">
+
+    <!-- ▶ TARJETAS: mínimo 9 (con 7 visibles en pantallas muy grandes hacen falta 9 para que el giro no parpadee). Para añadir o quitar, copiar/borrar un <li> completo.
+         El orden del HTML es el orden del carrusel:
+         la tarjeta 1 (la primera del HTML) es la que aparece en el CENTRO al cargar; la 2, 3, 4... van a su DERECHA en ese orden;
+         y las últimas (…, 8, 9) quedan a su IZQUIERDA (la última, justo a la izquierda de la central). Al avanzar, la tarjeta 2 pasa al centro, etc., y es un bucle sin fin. Fotos: .webp o .avif, 900x1400 (vertical 9:14), con ancho y alto declarados, máximo 80 KB cada una. -->
+    <button type="button" class="cov__arrow cov__arrow--prev" data-cov-prev aria-label="Tarjeta anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="cov__arrow cov__arrow--next" data-cov-next aria-label="Tarjeta siguiente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <ul class="cov__track" data-cov-track>
+      <li class="cov__panel" data-cov-panel data-bg="img/fondo-1.svg" data-slot="fondo" data-placeholder>
+        <!-- ▶ TARJETA 1: reemplazar foto, alt, título y texto, y el fondo (data-bg del <li>) por los reales. Quitar data-placeholder al hacerlo. -->
+        <div class="cov__tilt" data-cov-tilt>
+          <div class="cov__face">
+            <img src="img/tarjeta-1.svg" width="900" height="1400" alt="Descripción de la foto de la tarjeta 1" decoding="async" data-slot="foto" data-placeholder>
+            <span class="cov__veil" data-cov-veil aria-hidden="true"></span>
+          </div>
+          <div class="cov__txt" data-cov-txt>
+            <h3 data-slot="titulo" data-placeholder>Tarjeta 1</h3>
+            <p data-slot="texto" data-placeholder>Texto breve de ejemplo para la tarjeta 1.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cov__panel" data-cov-panel data-bg="img/fondo-2.svg" data-slot="fondo" data-placeholder>
+        <!-- ▶ TARJETA 2: reemplazar foto, alt, título y texto, y el fondo (data-bg del <li>) por los reales. Quitar data-placeholder al hacerlo. -->
+        <div class="cov__tilt" data-cov-tilt>
+          <div class="cov__face">
+            <img src="img/tarjeta-2.svg" width="900" height="1400" alt="Descripción de la foto de la tarjeta 2" decoding="async" data-slot="foto" data-placeholder>
+            <span class="cov__veil" data-cov-veil aria-hidden="true"></span>
+          </div>
+          <div class="cov__txt" data-cov-txt>
+            <h3 data-slot="titulo" data-placeholder>Tarjeta 2</h3>
+            <p data-slot="texto" data-placeholder>Texto breve de ejemplo para la tarjeta 2.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cov__panel" data-cov-panel data-bg="img/fondo-3.svg" data-slot="fondo" data-placeholder>
+        <!-- ▶ TARJETA 3: reemplazar foto, alt, título y texto, y el fondo (data-bg del <li>) por los reales. Quitar data-placeholder al hacerlo. -->
+        <div class="cov__tilt" data-cov-tilt>
+          <div class="cov__face">
+            <img src="img/tarjeta-3.svg" width="900" height="1400" alt="Descripción de la foto de la tarjeta 3" decoding="async" data-slot="foto" data-placeholder>
+            <span class="cov__veil" data-cov-veil aria-hidden="true"></span>
+          </div>
+          <div class="cov__txt" data-cov-txt>
+            <h3 data-slot="titulo" data-placeholder>Tarjeta 3</h3>
+            <p data-slot="texto" data-placeholder>Texto breve de ejemplo para la tarjeta 3.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cov__panel" data-cov-panel data-bg="img/fondo-4.svg" data-slot="fondo" data-placeholder>
+        <!-- ▶ TARJETA 4: reemplazar foto, alt, título y texto, y el fondo (data-bg del <li>) por los reales. Quitar data-placeholder al hacerlo. -->
+        <div class="cov__tilt" data-cov-tilt>
+          <div class="cov__face">
+            <img src="img/tarjeta-4.svg" width="900" height="1400" alt="Descripción de la foto de la tarjeta 4" decoding="async" data-slot="foto" data-placeholder>
+            <span class="cov__veil" data-cov-veil aria-hidden="true"></span>
+          </div>
+          <div class="cov__txt" data-cov-txt>
+            <h3 data-slot="titulo" data-placeholder>Tarjeta 4</h3>
+            <p data-slot="texto" data-placeholder>Texto breve de ejemplo para la tarjeta 4.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cov__panel" data-cov-panel data-bg="img/fondo-5.svg" data-slot="fondo" data-placeholder>
+        <!-- ▶ TARJETA 5: reemplazar foto, alt, título y texto, y el fondo (data-bg del <li>) por los reales. Quitar data-placeholder al hacerlo. -->
+        <div class="cov__tilt" data-cov-tilt>
+          <div class="cov__face">
+            <img src="img/tarjeta-5.svg" width="900" height="1400" alt="Descripción de la foto de la tarjeta 5" loading="lazy" decoding="async" data-slot="foto" data-placeholder>
+            <span class="cov__veil" data-cov-veil aria-hidden="true"></span>
+          </div>
+          <div class="cov__txt" data-cov-txt>
+            <h3 data-slot="titulo" data-placeholder>Tarjeta 5</h3>
+            <p data-slot="texto" data-placeholder>Texto breve de ejemplo para la tarjeta 5.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cov__panel" data-cov-panel data-bg="img/fondo-6.svg" data-slot="fondo" data-placeholder>
+        <!-- ▶ TARJETA 6: reemplazar foto, alt, título y texto, y el fondo (data-bg del <li>) por los reales. Quitar data-placeholder al hacerlo. -->
+        <div class="cov__tilt" data-cov-tilt>
+          <div class="cov__face">
+            <img src="img/tarjeta-6.svg" width="900" height="1400" alt="Descripción de la foto de la tarjeta 6" loading="lazy" decoding="async" data-slot="foto" data-placeholder>
+            <span class="cov__veil" data-cov-veil aria-hidden="true"></span>
+          </div>
+          <div class="cov__txt" data-cov-txt>
+            <h3 data-slot="titulo" data-placeholder>Tarjeta 6</h3>
+            <p data-slot="texto" data-placeholder>Texto breve de ejemplo para la tarjeta 6.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cov__panel" data-cov-panel data-bg="img/fondo-7.svg" data-slot="fondo" data-placeholder>
+        <!-- ▶ TARJETA 7: reemplazar foto, alt, título y texto, y el fondo (data-bg del <li>) por los reales. Quitar data-placeholder al hacerlo. -->
+        <div class="cov__tilt" data-cov-tilt>
+          <div class="cov__face">
+            <img src="img/tarjeta-7.svg" width="900" height="1400" alt="Descripción de la foto de la tarjeta 7" decoding="async" data-slot="foto" data-placeholder>
+            <span class="cov__veil" data-cov-veil aria-hidden="true"></span>
+          </div>
+          <div class="cov__txt" data-cov-txt>
+            <h3 data-slot="titulo" data-placeholder>Tarjeta 7</h3>
+            <p data-slot="texto" data-placeholder>Texto breve de ejemplo para la tarjeta 7.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cov__panel" data-cov-panel data-bg="img/fondo-8.svg" data-slot="fondo" data-placeholder>
+        <!-- ▶ TARJETA 8: reemplazar foto, alt, título y texto, y el fondo (data-bg del <li>) por los reales. Quitar data-placeholder al hacerlo. -->
+        <div class="cov__tilt" data-cov-tilt>
+          <div class="cov__face">
+            <img src="img/tarjeta-8.svg" width="900" height="1400" alt="Descripción de la foto de la tarjeta 8" decoding="async" data-slot="foto" data-placeholder>
+            <span class="cov__veil" data-cov-veil aria-hidden="true"></span>
+          </div>
+          <div class="cov__txt" data-cov-txt>
+            <h3 data-slot="titulo" data-placeholder>Tarjeta 8</h3>
+            <p data-slot="texto" data-placeholder>Texto breve de ejemplo para la tarjeta 8.</p>
+          </div>
+        </div>
+      </li>
+      <li class="cov__panel" data-cov-panel data-bg="img/fondo-9.svg" data-slot="fondo" data-placeholder>
+        <!-- ▶ TARJETA 9: reemplazar foto, alt, título y texto, y el fondo (data-bg del <li>) por los reales. Quitar data-placeholder al hacerlo. -->
+        <div class="cov__tilt" data-cov-tilt>
+          <div class="cov__face">
+            <img src="img/tarjeta-9.svg" width="900" height="1400" alt="Descripción de la foto de la tarjeta 9" decoding="async" data-slot="foto" data-placeholder>
+            <span class="cov__veil" data-cov-veil aria-hidden="true"></span>
+          </div>
+          <div class="cov__txt" data-cov-txt>
+            <h3 data-slot="titulo" data-placeholder>Tarjeta 9</h3>
+            <p data-slot="texto" data-placeholder>Texto breve de ejemplo para la tarjeta 9.</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ▶ Pausa: solo para teclado y lectores de pantalla (no se ve hasta recibir el foco). Obligatoria si hay autoplay (accesibilidad). No quitar. -->
+  <button type="button" class="cov__pause" data-cov-toggle aria-pressed="false">Pausar reproducción automática</button>
+  <!-- Barra de tiempo del autoplay: ancho completo, borde inferior de la sección -->
+  <div class="cov__bar" aria-hidden="true"><span data-cov-bar></span></div>
+  <p class="cov__live" data-cov-live aria-live="polite" aria-atomic="true"></p>
+</section>
+
+</main>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
